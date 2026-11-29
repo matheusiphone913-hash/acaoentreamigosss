@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rifa Digital Oficial | Samsung Galaxy S26 Ultra 512GB</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Ajustes sutis para rolagem suave e aparência de grade limpa */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    /* Custom scrollbar discreta */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Animação suave para modais */
+    @keyframes modalPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .animate-modal {
+      animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-28 antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+  <!-- Toast / Notificação Flutuante (Substitui qualquer alert) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- Cabeçalho Limpo e Responsivo -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <!-- Ícone Bilhete / Sorteio -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700 block leading-none">Loteria Federal</span>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">Ação Entre Amigos Oficial</h1>
+        </div>
+      </div>
+
+      <!-- Controles Administrativos no Topo Direito -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="admin-active-badge" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300">
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          Modo Admin
+        </span>
+
+        <button
+          id="btn-open-admin-panel"
+          onclick="toggleAdminDrawer()"
+          class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Painel
+        </button>
+
+        <button
+          id="btn-admin-auth"
+          onclick="handleAdminAuthClick()"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition cursor-pointer"
+          title="Acesso restrito ao organizador"
+        >
+          <svg id="icon-lock" class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span id="text-admin-auth">Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Painel Administrativo Expansível (Visível apenas quando logado) -->
+  <section id="admin-panel-section" class="hidden bg-slate-900 text-slate-100 border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 rounded-md border border-emerald-500/30">Administração</span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Gestão de Reservas, Pagamentos e Cotas</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            Você também pode clicar diretamente em qualquer número <span class="text-amber-300 font-medium">Reservado</span> ou <span class="text-slate-300 font-medium">Vendido</span> na grade abaixo para gerenciar.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            onclick="resetDemoData()"
+            class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition cursor-pointer"
+          >
+            Restaurar Dados Demo
+          </button>
+          <button
+            onclick="toggleAdminDrawer()"
+            class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition cursor-pointer"
+          >
+            Ocultar Painel ▲
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards Financeiros & Configuração WhatsApp -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-5">
+        <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4">
+          <span class="text-xs font-medium text-slate-400">Arrecadado Confirmado (Pago)</span>
+          <div id="admin-stat-confirmed" class="text-2xl font-extrabold text-emerald-400 mt-1">R$ 0,00</div>
+          <span id="admin-stat-confirmed-count" class="text-xs text-slate-400 mt-0.5 block">0 cotas vendidas</span>
+        </div>
+
+        <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4">
+          <span class="text-xs font-medium text-slate-400">Aguardando Pix (Reservado)</span>
+          <div id="admin-stat-pending" class="text-2xl font-extrabold text-amber-400 mt-1">R$ 0,00</div>
+          <span id="admin-stat-pending-count" class="text-xs text-slate-400 mt-0.5 block">0 cotas pendentes</span>
+        </div>
+
+        <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4">
+          <span class="text-xs font-medium text-slate-400">Potencial Total (2.000 cotas)</span>
+          <div class="text-2xl font-extrabold text-white mt-1">R$ 20.000,00</div>
+          <span id="admin-stat-free-count" class="text-xs text-slate-400 mt-0.5 block">0 cotas livres</span>
+        </div>
+
+        <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4">
+          <label for="admin-whatsapp-input" class="text-xs font-medium text-slate-300 block">WhatsApp Recebedor (DDI+DDD+Nº)</label>
+          <div class="flex items-center gap-2 mt-1.5">
+            <input
+              id="admin-whatsapp-input"
+              type="text"
+              placeholder="5534999999999"
+              class="w-full px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500"
+            />
+            <button
+              onclick="saveWhatsappConfig()"
+              class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shrink-0 transition cursor-pointer"
+            >
+              Salvar
+            </button>
+          </div>
+          <span class="text-[11px] text-slate-400 mt-1 block">Usado no botão de envio de comprovante.</span>
+        </div>
+      </div>
+
+      <!-- Filtros e Busca da Tabela Administrativa -->
+      <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              onclick="setAdminOrderFilter('all')"
+              id="admin-filter-all"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white transition cursor-pointer"
+            >
+              Todos os Pedidos
+            </button>
+            <button
+              onclick="setAdminOrderFilter('reserved')"
+              id="admin-filter-reserved"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-700 text-slate-200 hover:bg-slate-600 transition cursor-pointer"
+            >
+              Pendentes de Pix
+            </button>
+            <button
+              onclick="setAdminOrderFilter('sold')"
+              id="admin-filter-sold"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-700 text-slate-200 hover:bg-slate-600 transition cursor-pointer"
+            >
+              Pagos / Vendidos
+            </button>
+          </div>
+
+          <div class="relative w-full sm:w-72">
+            <input
+              id="admin-search-input"
+              type="text"
+              oninput="renderAdminOrdersTable()"
+              placeholder="Buscar por nome, WhatsApp ou cota..."
+              class="w-full pl-9 pr-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+            />
+            <svg class="w-4 h-4 text-slate-500 absolute left-3 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-700">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900/90 text-slate-400 text-xs uppercase border-b border-slate-700">
+                <th class="py-3 px-4 font-semibold">Comprador</th>
+                <th class="py-3 px-4 font-semibold">WhatsApp</th>
+                <th class="py-3 px-4 font-semibold">Cotas Escolhidas</th>
+                <th class="py-3 px-4 font-semibold">Valor</th>
+                <th class="py-3 px-4 font-semibold">Status</th>
+                <th class="py-3 px-4 font-semibold text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody" class="divide-y divide-slate-700/70 text-xs sm:text-sm">
+              <!-- Preenchido via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conteúdo Principal -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6 flex-1 w-full">
+
+    <!-- Grid Superior: Card do Prêmio + Informações/Pix/Regulamento -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Card Destacado do Prêmio (7 colunas no desktop) -->
+      <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col justify-between">
+        <div class="p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
+          <!-- Ilustração SVG Estilizada do Smartphone Prata -->
+          <div class="w-36 h-48 sm:w-40 sm:h-52 shrink-0 rounded-2xl bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 p-3 flex items-center justify-center relative border border-slate-300/80 shadow-inner">
+            <svg viewBox="0 0 140 220" class="w-full h-full drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Corpo Titanium Silver -->
+              <rect x="18" y="8" width="104" height="204" rx="16" fill="url(#silverBody)" stroke="#64748b" stroke-width="2.5"/>
+              <!-- Tela infinita -->
+              <rect x="23" y="13" width="94" height="194" rx="12" fill="url(#screenGrad)"/>
+              <!-- Câmera frontal discreta -->
+              <circle cx="70" cy="22" r="2.5" fill="#0f172a"/>
+              <!-- Reflexo de vidro -->
+              <path d="M23 13L117 13L75 207L23 207Z" fill="white" fill-opacity="0.07"/>
+              <!-- S-Pen estilizada ao lado -->
+              <rect x="126" y="34" width="6" height="152" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1"/>
+              <path d="M126 34L129 25L132 34H126Z" fill="#334155"/>
+              <!-- Módulo de câmeras flutuante (detalhe visual moderno) -->
+              <g opacity="0.9">
+                <circle cx="42" cy="40" r="7" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5"/>
+                <circle cx="42" cy="40" r="3" fill="#38bdf8" fill-opacity="0.6"/>
+                <circle cx="42" cy="59" r="7" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5"/>
+                <circle cx="42" cy="59" r="3" fill="#38bdf8" fill-opacity="0.6"/>
+                <circle cx="42" cy="78" r="7" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5"/>
+                <circle cx="42" cy="78" r="3" fill="#38bdf8" fill-opacity="0.6"/>
+                <circle cx="58" cy="49" r="4.5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.2"/>
+                <circle cx="58" cy="68" r="2.5" fill="#fef08a"/>
+              </g>
+              <!-- Texto sutil na tela -->
+              <text x="70" y="135" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700" font-family="Inter, sans-serif">GALAXY S26</text>
+              <text x="70" y="149" text-anchor="middle" fill="#34d399" font-size="9" font-weight="800" font-family="Inter, sans-serif">ULTRA • 512GB</text>
+              <defs>
+                <linearGradient id="silverBody" x1="18" y1="8" x2="122" y2="212" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#f1f5f9"/>
+                  <stop offset="0.5" stop-color="#cbd5e1"/>
+                  <stop offset="1" stop-color="#94a3b8"/>
+                </linearGradient>
+                <linearGradient id="screenGrad" x1="23" y1="13" x2="117" y2="207" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#0f172a"/>
+                  <stop offset="0.55" stop-color="#1e293b"/>
+                  <stop offset="1" stop-color="#064e3b"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="absolute -bottom-2.5 px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-[10px] font-bold tracking-wide shadow">
+              LACRADO • NOVO
+            </span>
+          </div>
+
+          <!-- Detalhes do Prêmio -->
+          <div class="flex-1 text-center sm:text-left space-y-3">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                Sorteio Loteria Federal
+              </span>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                0000 a 1999 (2.000 cotas)
+              </span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              Samsung Galaxy S26 Ultra 512GB
+            </h2>
+            <p class="text-sm sm:text-base font-medium text-slate-600">
+              Cor Prata (Titanium Silver) • Aparelho Novo na Caixa • Garantia Oficial
+            </p>
+
+            <!-- Destaques de Valor e Cotas -->
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <div class="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-3">
+                <span class="text-xs font-medium text-emerald-800 block">Valor por cota</span>
+                <span class="text-xl sm:text-2xl font-extrabold text-emerald-700">R$ 10,00</span>
+              </div>
+              <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3">
+                <span class="text-xs font-medium text-slate-500 block">Total de números</span>
+                <span class="text-xl sm:text-2xl font-extrabold text-slate-800">2.000 <span class="text-xs font-semibold text-slate-500">cotas</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Regulamento Oficial em Destaque Claro -->
+        <div class="bg-slate-50 border-t border-slate-200/80 px-6 py-4">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800">Regulamento Oficial do Sorteio</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Sorteio realizado pela <strong>Loteria Federal</strong> somente após a venda e pagamento de todas as <strong>2.000 cotas</strong>. O ganhador será definido pela <strong>milhar final (4 últimos dígitos) do 1º prêmio</strong> (números válidos de <strong>0000 a 1999</strong>; caso saia número igual ou superior a 2000, considera-se do <strong>2º ao 5º prêmio</strong>).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card de Pagamento Pix & Comprovante (5 colunas no desktop) -->
+      <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/90 shadow-xs p-6 sm:p-7 flex flex-col justify-between space-y-5">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L2 12l10 10 10-10L12 2zm0 3.41L18.59 12 12 18.59 5.41 12 12 5.41z"/>
+              </svg>
+              PAGAMENTO VIA PIX
+            </span>
+            <span class="text-xs font-medium text-slate-400">Confirmação rápida</span>
+          </div>
+
+          <h3 class="text-lg font-bold text-slate-900 mt-3">Dados para Transferência Pix</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Escolha seus números na grade, finalize sua reserva e realize o Pix para a chave oficial abaixo:
+          </p>
+
+          <!-- Box Chave Pix -->
+          <div class="mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">Chave Pix (E-mail)</span>
+            <div class="flex items-center justify-between gap-2 mt-1">
+              <code id="main-pix-key" class="text-xs sm:text-sm font-bold text-slate-900 break-all select-all">
+                VANESSA_ALVES11@YAHOO.COM.BR
+              </code>
+              <button
+                type="button"
+                onclick="copyPixKey(this)"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shrink-0 transition cursor-pointer shadow-xs"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copiar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botão Direto WhatsApp -->
+        <div class="space-y-2.5 pt-2 border-t border-slate-100">
+          <a
+            id="card-whatsapp-link"
+            href="https://wa.me/5534999999999?text=Ol%C3%A1!%20Gostaria%20de%20enviar%20o%20comprovante%20da%20Rifa%20do%20Samsung%20Galaxy%20S26%20Ultra."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition shadow-xs"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2c-.151.512.318.981.83.83l3.032-.892A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+            </svg>
+            Enviar Comprovante no WhatsApp
+          </a>
+          <p class="text-[11px] text-center text-slate-500">
+            Após pagar o Pix, envie o comprovante para confirmar suas cotas.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seção da Grade Interativa de Números (0000 a 1999) -->
+    <section class="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-5 sm:p-8 space-y-6">
+
+      <!-- Cabeçalho da Grade & Barra de Progresso -->
+      <div class="space-y-4">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Escolha seus Números da Sorte</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Toque nos números livres (verdes) para selecionar. Toque em ocupados para ver detalhes.
+            </p>
+          </div>
+
+          <!-- Porcentagem de Progresso -->
+          <div class="flex items-center gap-3 bg-slate-50 border border-slate-200/80 px-4 py-2.5 rounded-2xl">
+            <div class="text-right">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">Progresso da Rifa</span>
+              <div class="flex items-baseline gap-1.5 justify-end">
+                <span id="progress-percent-text" class="text-lg font-extrabold text-emerald-700">0.0%</span>
+                <span class="text-xs text-slate-500">preenchido</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de Progresso Visual (Vendidos + Reservados) -->
+        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80 flex">
+          <div id="bar-sold" class="bg-emerald-600 h-full transition-all duration-500" style="width: 0%" title="Vendidos"></div>
+          <div id="bar-reserved" class="bg-amber-400 h-full transition-all duration-500" style="width: 0%" title="Reservados"></div>
+        </div>
+
+        <!-- Legenda Visual das Cores -->
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600 pt-1">
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-4 rounded-md bg-[#dcfce7] border border-[#86efac] inline-block"></span>
+            <span>Livre (Disponível)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-4 rounded-md bg-[#15803d] inline-block"></span>
+            <span>Selecionado por você</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-4 rounded-md bg-[#fef9c3] border border-[#fde047] inline-block"></span>
+            <span>Reservado (Aguardando Pix)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-4 rounded-md bg-[#e2e8f0] border border-[#cbd5e1] inline-block"></span>
+            <span>Vendido (Pago)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Ferramentas: Filtros, Busca Rápida e Seleção Aleatória -->
+      <div class="pt-4 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+
+        <!-- Filtros com Contadores Dinâmicos -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrar números por status">
+          <button
+            type="button"
+            onclick="setGridFilter('all')"
+            id="filter-btn-all"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-900 text-white shadow-xs"
+          >
+            Todos <span id="count-all" class="ml-1 px-1.5 py-0.5 rounded-md text-xs bg-white/20">2.000</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="setGridFilter('free')"
+            id="filter-btn-free"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100"
+          >
+            Livres <span id="count-free" class="ml-1 px-1.5 py-0.5 rounded-md text-xs bg-emerald-200/70 text-emerald-900">0</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="setGridFilter('reserved')"
+            id="filter-btn-reserved"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100"
+          >
+            Reservados <span id="count-reserved" class="ml-1 px-1.5 py-0.5 rounded-md text-xs bg-amber-200/70 text-amber-900">0</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="setGridFilter('sold')"
+            id="filter-btn-sold"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200"
+          >
+            Vendidos <span id="count-sold" class="ml-1 px-1.5 py-0.5 rounded-md text-xs bg-slate-200 text-slate-800">0</span>
+          </button>
+        </div>
+
+        <!-- Busca por Número + Facilitador Aleatório -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <!-- Botões Seleção Aleatória -->
+          <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 p-1 rounded-xl">
+            <span class="text-xs font-medium text-slate-500 pl-2 pr-1">Surpresinha:</span>
+            <button
+              type="button"
+              onclick="selectRandomTickets(1)"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-emerald-50 text-emerald-700 border border-slate-200 transition cursor-pointer"
+              title="Selecionar 1 número livre aleatório"
+            >
+              +1
+            </button>
+            <button
+              type="button"
+              onclick="selectRandomTickets(5)"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-emerald-50 text-emerald-700 border border-slate-200 transition cursor-pointer"
+              title="Selecionar 5 números livres aleatórios"
+            >
+              +5
+            </button>
+            <button
+              type="button"
+              onclick="selectRandomTickets(10)"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-emerald-50 text-emerald-700 border border-slate-200 transition cursor-pointer"
+              title="Selecionar 10 números livres aleatórios"
+            >
+              +10
+            </button>
+          </div>
+
+          <!-- Input de Busca Rápida -->
+          <div class="relative sm:w-52">
+            <input
+              id="grid-search-input"
+              type="text"
+              inputmode="numeric"
+              maxlength="4"
+              oninput="handleGridSearch(this.value)"
+              placeholder="Buscar nº (ex: 0420)..."
+              class="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <button
+              id="btn-clear-search"
+              type="button"
+              onclick="clearGridSearch()"
+              class="hidden absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 cursor-pointer"
+              title="Limpar busca"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grade Otimizada dos 2.000 Números (0000 a 1999) -->
+      <div id="empty-filter-state" class="hidden py-12 text-center">
+        <p class="text-slate-500 font-medium text-sm">Nenhum número encontrado com o filtro ou busca atual.</p>
+        <button
+          type="button"
+          onclick="resetFiltersAndSearch()"
+          class="mt-3 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer"
+        >
+          Mostrar todos os 2.000 números
+        </button>
+      </div>
+
+      <div
+        id="numbers-grid"
+        class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-1.5 sm:gap-2 select-none"
+      >
+        <!-- Os 2.000 blocos serão renderizados via JavaScript de forma otimizada -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé Discreto -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-xs text-slate-400">
+    <p>Sistema Digital de Rifa • Sorteio vinculado à extração oficial da Loteria Federal (Milhar 0000 a 1999).</p>
+  </footer>
+
+  <!-- Barra Flutuante Inferior de Checkout (Aparece quando >= 1 número selecionado) -->
+  <div
+    id="floating-checkout-bar"
+    class="fixed bottom-0 inset-x-0 z-40 transform translate-y-full transition-transform duration-300 ease-out pointer-events-none"
+  >
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 pb-3 sm:pb-5">
+      <div class="pointer-events-auto bg-slate-900 text-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-700/80 p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-3 w-full sm:w-auto min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex flex-col items-center justify-center shrink-0 font-extrabold">
+            <span id="bar-selected-count" class="text-base leading-none">0</span>
+            <span class="text-[9px] uppercase tracking-wider opacity-90">cotas</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-baseline gap-2">
+              <span class="text-xs text-slate-400">Total:</span>
+              <span id="bar-total-price" class="text-lg sm:text-xl font-extrabold text-emerald-400">R$ 0,00</span>
+            </div>
+            <p id="bar-selected-preview" class="text-xs text-slate-300 truncate">
+              Números: —
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <button
+            type="button"
+            onclick="clearSelection()"
+            class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer"
+          >
+            Limpar
+          </button>
+          <button
+            type="button"
+            onclick="openCheckoutModal()"
+            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-md cursor-pointer"
+          >
+            <span>Reservar Números</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAIS HTML PRÓPRIOS (Sem alert, confirm ou prompt nativos)           -->
+  <!-- ===================================================================== -->
+
+  <!-- 1. Modal de Checkout / Reserva do Comprador -->
+  <div id="modal-checkout" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-modal my-auto">
+      <!-- Etapa 1: Formulário de Reserva -->
+      <div id="checkout-step-form">
+        <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Finalizar Reserva de Cotas</h3>
+            <p class="text-xs text-slate-500">Preencha seus dados para garantir seus números</p>
+          </div>
+          <button type="button" onclick="closeModal('modal-checkout')" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="checkout-form" onsubmit="submitReservation(event)" class="p-6 space-y-4">
+          <!-- Resumo das Cotas Selecionadas -->
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-emerald-900">Cotas selecionadas (<span id="checkout-qty">0</span>):</span>
+              <span id="checkout-total" class="text-base font-extrabold text-emerald-700">R$ 0,00</span>
+            </div>
+            <div id="checkout-numbers-list" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pt-1">
+              <!-- Badges dos números -->
+            </div>
+          </div>
+
+          <!-- Campo Nome Completo -->
+          <div>
+            <label for="buyer-name" class="block text-xs font-bold text-slate-700 mb-1">Nome Completo *</label>
+            <input
+              id="buyer-name"
+              type="text"
+              required
+              minlength="3"
+              placeholder="Ex: João Carlos da Silva"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20"
+            />
+          </div>
+
+          <!-- Campo WhatsApp com Máscara -->
+          <div>
+            <label for="buyer-whatsapp" class="block text-xs font-bold text-slate-700 mb-1">WhatsApp com DDD *</label>
+            <input
+              id="buyer-whatsapp"
+              type="tel"
+              required
+              maxlength="15"
+              oninput="maskPhone(this)"
+              placeholder="(34) 99999-9999"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20"
+            />
+          </div>
+
+          <!-- Erro inline -->
+          <p id="checkout-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+          <!-- Chave Pix Informativa no Checkout -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-[11px] font-semibold text-slate-500 block">Chave Pix para pagamento (E-mail):</span>
+                <span class="text-xs font-bold text-slate-800 break-all">VANESSA_ALVES11@YAHOO.COM.BR</span>
+              </div>
+              <button
+                type="button"
+                onclick="copyPixKey(this)"
+                class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold shrink-0 transition cursor-pointer"
+              >
+                Copiar Chave Pix
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-2 flex items-center gap-3">
+            <button
+              type="button"
+              onclick="closeModal('modal-checkout')"
+              class="w-1/3 py-3 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="w-2/3 py-3 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-sm cursor-pointer"
+            >
+              Confirmar Reserva
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Etapa 2: Sucesso da Reserva + Pix + WhatsApp -->
+      <div id="checkout-step-success" class="hidden p-6 text-center space-y-4">
+        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+            Status: Reservado (Aguardando Pix)
+          </span>
+          <h3 class="text-xl font-extrabold text-slate-900 mt-2">Números Reservados com Sucesso!</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Realize o pagamento via Pix e envie o comprovante no WhatsApp para confirmar suas cotas.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left space-y-2 text-xs sm:text-sm">
+          <div class="flex justify-between">
+            <span class="text-slate-500">Comprador:</span>
+            <span id="success-buyer-name" class="font-bold text-slate-900">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Valor Total:</span>
+            <span id="success-total-price" class="font-extrabold text-emerald-700">R$ 0,00</span>
+          </div>
+          <div>
+            <span class="text-slate-500 block mb-1">Números Reservados:</span>
+            <div id="success-numbers-badges" class="flex flex-wrap gap-1 max-h-20 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <!-- Copiar Pix Rápido -->
+        <div class="bg-teal-50/70 border border-teal-200 rounded-2xl p-3.5 text-left">
+          <span class="text-[11px] font-bold uppercase text-teal-800 block">Chave Pix (E-mail)</span>
+          <div class="flex items-center justify-between gap-2 mt-1">
+            <span class="text-xs font-bold text-slate-900 break-all">VANESSA_ALVES11@YAHOO.COM.BR</span>
+            <button
+              type="button"
+              onclick="copyPixKey(this)"
+              class="px-3 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shrink-0 transition cursor-pointer"
+            >
+              Copiar Chave Pix
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 pt-1">
+          <a
+            id="success-whatsapp-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition shadow-md"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2c-.151.512.318.981.83.83l3.032-.892A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+            </svg>
+            Enviar Comprovante no WhatsApp
+          </a>
+
+          <button
+            type="button"
+            onclick="closeModal('modal-checkout')"
+            class="w-full py-2.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition cursor-pointer"
+          >
+            Fechar e Voltar para a Grade
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Modal de Detalhes de Número Ocupado (Visitante & Admin) -->
+  <div id="modal-ticket-info" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-modal my-auto">
+      <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span id="info-ticket-badge" class="px-3 py-1 rounded-xl text-base font-extrabold bg-slate-900 text-white tracking-wider">0000</span>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Detalhes da Cota</h3>
+            <p id="info-ticket-status-label" class="text-xs font-semibold text-amber-700">Reservado</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('modal-ticket-info')" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <!-- Visão Visitante Comum -->
+        <div id="ticket-info-public" class="space-y-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5 text-sm">
+            <div class="flex justify-between items-center">
+              <span class="text-slate-500 text-xs">Participante:</span>
+              <span id="public-buyer-name" class="font-bold text-slate-900">—</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-500 text-xs">Status atual:</span>
+              <span id="public-status-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold">—</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-500 text-xs">Data da reserva:</span>
+              <span id="public-date" class="text-xs font-medium text-slate-700">—</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400 text-center">
+            Por privacidade, os dados completos ficam visíveis apenas para a administração da rifa.
+          </p>
+        </div>
+
+        <!-- Visão Detalhada do Administrador -->
+        <div id="ticket-info-admin" class="hidden space-y-4">
+          <div class="bg-slate-900 text-slate-100 rounded-2xl p-4 space-y-2.5 text-xs sm:text-sm">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <span class="text-amber-400 font-bold uppercase text-[11px] tracking-wider">Dados Completos (Admin)</span>
+              <span id="admin-modal-date" class="text-xs text-slate-400">—</span>
+            </div>
+            <div>
+              <span class="text-slate-400 text-xs block">Nome Completo:</span>
+              <span id="admin-modal-name" class="font-bold text-white text-base">—</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div>
+                <span class="text-slate-400 text-xs block">WhatsApp:</span>
+                <span id="admin-modal-phone" class="font-semibold text-emerald-400">—</span>
+              </div>
+              <a
+                id="admin-modal-wa-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition"
+              >
+                Chamar no WhatsApp
+              </a>
+            </div>
+            <div class="pt-1">
+              <span class="text-slate-400 text-xs block mb-1">Todas as cotas deste pedido (<span id="admin-modal-order-count">0</span>):</span>
+              <div id="admin-modal-order-tickets" class="flex flex-wrap gap-1 max-h-20 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <!-- Ações Administrativas Imediatas -->
+          <div class="space-y-2">
+            <button
+              id="btn-admin-confirm-single"
+              type="button"
+              class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+            >
+              ✓ Confirmar Pagamento desta Cota (Marcar Vendido)
+            </button>
+
+            <button
+              id="btn-admin-confirm-all"
+              type="button"
+              class="w-full py-2.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+            >
+              ✓✓ Confirmar TODO o Pedido deste Comprador
+            </button>
+
+            <button
+              id="btn-admin-release-single"
+              type="button"
+              class="w-full py-2.5 px-4 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-bold transition cursor-pointer"
+            >
+              ✕ Liberar Número (Voltar para Livre)
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="closeModal('modal-ticket-info')"
+          class="w-full py-2.5 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer"
+        >
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Modal de Login Administrativo (HTML próprio sem prompt) -->
+  <div id="modal-admin-login" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden animate-modal">
+      <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-slate-900">Acesso Administrativo</h3>
+        </div>
+        <button type="button" onclick="closeModal('modal-admin-login')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form onsubmit="submitAdminLogin(event)" class="p-6 space-y-4">
+        <div>
+          <label for="admin-password-input" class="block text-xs font-bold text-slate-700 mb-1">Senha do Organizador</label>
+          <input
+            id="admin-password-input"
+            type="password"
+            required
+            placeholder="Digite a senha de acesso"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/15"
+          />
+          <p class="text-[11px] text-slate-400 mt-1.5">
+            Senha padrão de demonstração: <code class="font-bold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">admin123</code>
+          </p>
+        </div>
+
+        <p id="admin-login-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
+          Senha incorreta. Tente novamente.
+        </p>
+
+        <div class="flex items-center gap-2.5 pt-1">
+          <button
+            type="button"
+            onclick="closeModal('modal-admin-login')"
+            class="w-1/3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            class="w-2/3 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition cursor-pointer"
+          >
+            Entrar no Painel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA JAVASCRIPT COMPLETA                                            -->
+  <!-- ===================================================================== -->
+  <script>
+    // Constantes da Rifa
+    const TOTAL_TICKETS = 2000; // 0000 a 1999
+    const TICKET_PRICE = 10;    // R$ 10,00
+    const PIX_KEY = 'VANESSA_ALVES11@YAHOO.COM.BR';
+    const ADMIN_PASSWORD = 'admin123';
+    const STORAGE_KEY_TICKETS = 'rifa_s26_tickets_v1';
+    const STORAGE_KEY_CONFIG = 'rifa_s26_config_v1';
+    const STORAGE_KEY_ADMIN_SESSION = 'rifa_s26_admin_logged_v1';
+
+    // Estado da Aplicação
+    let ticketsData = {}; // Mapa { "0000": { status: 'reserved'|'sold', name, phone, orderId, createdAt } }
+    let selectedTickets = new Set(); // Conjunto de strings formatadas ("0042", etc.)
+    let currentGridFilter = 'all'; // 'all' | 'free' | 'reserved' | 'sold'
+    let currentSearchQuery = '';
+    let isAdminLogged = false;
+    let adminOrderFilter = 'all'; // 'all' | 'reserved' | 'sold'
+    let appConfig = {
+      whatsapp: '5534999999999'
+    };
+
+    // Referências de DOM em cache para performance
+    let gridButtonsMap = [];
+
+    // Formata número inteiro (0..1999) para 4 dígitos ("0000".."1999")
+    function padNumber(num) {
+      return String(num).padStart(4, '0');
+    }
+
+    // Formata valor monetário em BRL
+    function formatBRL(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    // Mascara nome do comprador para visitantes comuns (Ex: "Mariana Silva" -> "Mariana S****")
+    function maskBuyerName(fullName) {
+      if (!fullName) return 'Participante';
+      const parts = fullName.trim().split(/\s+/);
+      if (parts.length === 1) {
+        return parts[0].slice(0, 3) + '****';
+      }
+      const firstName = parts[0];
+      const secondInitial = parts[1].charAt(0).toUpperCase();
+      return `${firstName} ${secondInitial}****`;
+    }
+
+    // Máscara de telefone brasileiro (XX) XXXXX-XXXX
+    function maskPhone(input) {
+      let v = input.value.replace(/\D/g, '');
+      if (v.length > 11) v = v.slice(0, 11);
+      if (v.length > 6) {
+        input.value = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+      } else if (v.length > 2) {
+        input.value = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+      } else if (v.length > 0) {
+        input.value = `(${v}`;
+      }
+    }
+
+    // Exibe notificação Toast elegante (substitui alert)
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-slate-900 text-white border-emerald-500/40',
+        warning: 'bg-amber-950 text-amber-100 border-amber-500/40',
+        error: 'bg-red-950 text-red-100 border-red-500/40'
+      };
+      const iconColor = type === 'success' ? 'text-emerald-400' : type === 'warning' ? 'text-amber-400' : 'text-red-400';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium animate-modal ${colors[type] || colors.success}`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full shrink-0 ${iconColor} bg-current"></span>
+        <span class="flex-1">${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    // Copiar Chave Pix com fallback document.execCommand('copy')
+    function copyPixKey(btnElement) {
+      const textArea = document.createElement('textarea');
+      textArea.value = PIX_KEY;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Chave Pix copiada para a área de transferência!', 'success');
+        if (btnElement) {
+          const originalHTML = btnElement.innerHTML;
+          btnElement.innerHTML = '✓ Copiado!';
+          setTimeout(() => {
+            btnElement.innerHTML = originalHTML;
+          }, 2000);
+        }
+      } catch (err) {
+        showToast('Não foi possível copiar automaticamente. Selecione o texto da chave.', 'error');
+      } finally {
+        document.body.removeChild(textArea);
+      }
+    }
+
+    // Gera dados iniciais realistas de demonstração
+    function seedInitialDemoData() {
+      const demoBuyers = [
+        {
+          orderId: 'ORD-1001',
+          name: 'Mariana Souza Oliveira',
+          phone: '(34) 99812-4410',
+          status: 'sold',
+          createdAt: '28/11/2026 14:22',
+          numbers: ['0007', '0013', '0077', '0123', '0777', '1000', '1999']
+        },
+        {
+          orderId: 'ORD-1002',
+          name: 'Carlos Eduardo Mendes',
+          phone: '(34) 99145-8821',
+          status: 'sold',
+          createdAt: '28/11/2026 16:05',
+          numbers: ['0010', '0020', '0030', '0040', '0050', '0420', '0500', '1500']
+        },
+        {
+          orderId: 'ORD-1003',
+          name: 'Fernanda Lima Costa',
+          phone: '(11) 98765-1209',
+          status: 'reserved',
+          createdAt: '29/11/2026 09:40',
+          numbers: ['0111', '0222', '0333', '0444', '0555']
+        },
+        {
+          orderId: 'ORD-1004',
+          name: 'Rafael Augusto Pereira',
+          phone: '(34) 99633-7090',
+          status: 'sold',
+          createdAt: '29/11/2026 10:15',
+          numbers: ['0001', '0002', '0003', '0888', '0999', '1234', '1750', '1890', '1985', '1990']
+        },
+        {
+          orderId: 'ORD-1005',
+          name: 'Juliana Martins Rocha',
+          phone: '(31) 98410-3322',
+          status: 'reserved',
+          createdAt: '29/11/2026 11:50',
+          numbers: ['0150', '0250', '0350', '0650']
+        },
+        {
+          orderId: 'ORD-1006',
+          name: 'Lucas Henrique Almeida',
+          phone: '(34) 99201-5567',
+          status: 'sold',
+          createdAt: '29/11/2026 12:05',
+          numbers: ['0025', '0099', '0314', '0618', '1111', '1450']
+        }
+      ];
+
+      const map = {};
+      demoBuyers.forEach(order => {
+        order.numbers.forEach(num => {
+          map[num] = {
+            status: order.status,
+            name: order.name,
+            phone: order.phone,
+            orderId: order.orderId,
+            createdAt: order.createdAt
+          };
+        });
+      });
+      return map;
+    }
+
+    // Carrega dados do localStorage
+    function loadStateFromStorage() {
+      try {
+        const savedTickets = localStorage.getItem(STORAGE_KEY_TICKETS);
+        if (savedTickets) {
+          ticketsData = JSON.parse(savedTickets);
+        } else {
+          ticketsData = seedInitialDemoData();
+          saveTicketsToStorage();
+        }
+
+        const savedConfig = localStorage.getItem(STORAGE_KEY_CONFIG);
+        if (savedConfig) {
+          appConfig = { ...appConfig, ...JSON.parse(savedConfig) };
+        }
+
+        const savedAdmin = sessionStorage.getItem(STORAGE_KEY_ADMIN_SESSION);
+        isAdminLogged = savedAdmin === 'true';
+      } catch (e) {
+        ticketsData = seedInitialDemoData();
+      }
+    }
+
+    function saveTicketsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_TICKETS, JSON.stringify(ticketsData));
+      } catch (e) {
+        console.error('Erro ao salvar no localStorage:', e);
+      }
+    }
+
+    function saveConfigToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(appConfig));
+      } catch (e) {
+        console.error('Erro ao salvar config:', e);
+      }
+    }
+
+    // Atualiza links de WhatsApp com o telefone configurado
+    function updateGlobalWhatsappLinks() {
+      const cleanPhone = (appConfig.whatsapp || '5534999999999').replace(/\D/g, '');
+      const cardLink = document.getElementById('card-whatsapp-link');
+      if (cardLink) {
+        const msg = encodeURIComponent('Olá! Gostaria de enviar o comprovante da Rifa do Samsung Galaxy S26 Ultra 512GB.');
+        cardLink.href = `https://wa.me/${cleanPhone}?text=${msg}`;
+      }
+      const adminInput = document.getElementById('admin-whatsapp-input');
+      if (adminInput) {
+        adminInput.value = cleanPhone;
+      }
+    }
+
+    // Constrói os 2.000 botões da grade uma única vez no DOM (alta performance)
+    function buildInitialGridDOM() {
+      const gridEl = document.getElementById('numbers-grid');
+      const fragment = document.createDocumentFragment();
+      gridButtonsMap = new Array(TOTAL_TICKETS);
+
+      for (let i = 0; i < TOTAL_TICKETS; i++) {
+        const numStr = padNumber(i);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.num = numStr;
+        btn.textContent = numStr;
+        btn.onclick = () => handleTicketClick(numStr);
+        gridButtonsMap[i] = btn;
+        fragment.appendChild(btn);
+      }
+
+      gridEl.innerHTML = '';
+      gridEl.appendChild(fragment);
+    }
+
+    // Aplica classes visuais e visibilidade a todos os 2.000 números
+    function renderGrid() {
+      let freeCount = 0;
+      let reservedCount = 0;
+      let soldCount = 0;
+      let visibleCount = 0;
+
+      const query = currentSearchQuery.trim();
+
+      for (let i = 0; i < TOTAL_TICKETS; i++) {
+        const numStr = padNumber(i);
+        const info = ticketsData[numStr];
+        const status = info ? info.status : 'free';
+        const isSelected = selectedTickets.has(numStr);
+        const btn = gridButtonsMap[i];
+
+        if (status === 'free') freeCount++;
+        else if (status === 'reserved') reservedCount++;
+        else if (status === 'sold') soldCount++;
+
+        // Verifica filtro de status e busca
+        const matchesFilter =
+          currentGridFilter === 'all' ||
+          (currentGridFilter === 'free' && status === 'free') ||
+          (currentGridFilter === 'reserved' && status === 'reserved') ||
+          (currentGridFilter === 'sold' && status === 'sold');
+
+        const matchesSearch = !query || numStr.includes(query);
+
+        if (matchesFilter && matchesSearch) {
+          btn.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          btn.classList.add('hidden');
+        }
+
+        // Estilização por status conforme especificação de cores
+        const baseClasses = 'h-10 sm:h-11 rounded-xl font-bold text-xs sm:text-sm tracking-wide transition-all duration-150 flex items-center justify-center cursor-pointer focus:outline-none';
+
+        if (isSelected) {
+          // Selecionado: verde escuro com destaque (#15803d / texto branco / anel de foco)
+          btn.className = `${baseClasses} bg-[#15803d] text-white ring-2 ring-emerald-400 ring-offset-1 shadow-sm scale-[1.03]`;
+          btn.title = `Número ${numStr} - Selecionado`;
+        } else if (status === 'free') {
+          // Livre: verde claro suave (#dcfce7 / borda #86efac / texto #166534)
+          btn.className = `${baseClasses} bg-[#dcfce7] border border-[#86efac] text-[#166534] hover:bg-emerald-200/80 active:scale-95`;
+          btn.title = `Número ${numStr} - Livre (Clique para selecionar)`;
+        } else if (status === 'reserved') {
+          // Reservado: amarelo suave (#fef9c3 / borda #fde047 / texto #854d0e)
+          btn.className = `${baseClasses} bg-[#fef9c3] border border-[#fde047] text-[#854d0e] hover:bg-amber-200/70`;
+          btn.title = `Número ${numStr} - Reservado (${maskBuyerName(info.name)})`;
+        } else {
+          // Vendido: cinza neutro (#e2e8f0 / borda #cbd5e1 / texto #64748b)
+          btn.className = `${baseClasses} bg-[#e2e8f0] border border-[#cbd5e1] text-[#64748b] hover:bg-slate-300/70`;
+          btn.title = `Número ${numStr} - Vendido (${maskBuyerName(info.name)})`;
+        }
+      }
+
+      // Estado vazio caso busca não retorne nada
+      const emptyState = document.getElementById('empty-filter-state');
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+
+      // Atualiza contadores e barra de progresso
+      document.getElementById('count-all').textContent = TOTAL_TICKETS.toLocaleString('pt-BR');
+      document.getElementById('count-free').textContent = freeCount.toLocaleString('pt-BR');
+      document.getElementById('count-reserved').textContent = reservedCount.toLocaleString('pt-BR');
+      document.getElementById('count-sold').textContent = soldCount.toLocaleString('pt-BR');
+
+      const filledTotal = soldCount + reservedCount;
+      const filledPct = ((filledTotal / TOTAL_TICKETS) * 100).toFixed(1);
+      const soldPct = (soldCount / TOTAL_TICKETS) * 100;
+      const reservedPct = (reservedCount / TOTAL_TICKETS) * 100;
+
+      document.getElementById('progress-percent-text').textContent = `${filledPct}%`;
+      document.getElementById('bar-sold').style.width = `${soldPct}%`;
+      document.getElementById('bar-reserved').style.width = `${reservedPct}%`;
+
+      updateFloatingBar();
+      if (isAdminLogged) {
+        updateAdminStatsAndTable(freeCount, reservedCount, soldCount);
+      }
+    }
+
+    // Clique em um número da grade
+    function handleTicketClick(numStr) {
+      const info = ticketsData[numStr];
+      if (!info) {
+        // Número livre: alterna seleção múltipla
+        if (selectedTickets.has(numStr)) {
+          selectedTickets.delete(numStr);
+        } else {
+          selectedTickets.add(numStr);
+        }
+        renderGrid();
+      } else {
+        // Número ocupado (Reservado ou Vendido): abre modal informativo/admin
+        openTicketInfoModal(numStr);
+      }
+    }
+
+    // Atualiza a barra flutuante inferior
+    function updateFloatingBar() {
+      const bar = document.getElementById('floating-checkout-bar');
+      const count = selectedTickets.size;
+
+      if (count === 0) {
+        bar.classList.add('translate-y-full');
+        return;
+      }
+
+      bar.classList.remove('translate-y-full');
+      const sorted = Array.from(selectedTickets).sort();
+      const total = count * TICKET_PRICE;
+
+      document.getElementById('bar-selected-count').textContent = count;
+      document.getElementById('bar-total-price').textContent = formatBRL(total);
+
+      const previewList = sorted.slice(0, 8).join(', ');
+      const extra = sorted.length > 8 ? ` +${sorted.length - 8} cotas` : '';
+      document.getElementById('bar-selected-preview').textContent = `Números: ${previewList}${extra}`;
+    }
+
+    // Limpa seleção atual
+    function clearSelection() {
+      selectedTickets.clear();
+      renderGrid();
+    }
+
+    // Seleciona N cotas livres aleatoriamente ("Surpresinha")
+    function selectRandomTickets(qty) {
+      const available = [];
+      for (let i = 0; i < TOTAL_TICKETS; i++) {
+        const numStr = padNumber(i);
+        if (!ticketsData[numStr] && !selectedTickets.has(numStr)) {
+          available.push(numStr);
+        }
+      }
+
+      if (available.length === 0) {
+        showToast('Não há mais cotas livres disponíveis para seleção.', 'warning');
+        return;
+      }
+
+      const toPick = Math.min(qty, available.length);
+      for (let i = 0; i < toPick; i++) {
+        const randIdx = Math.floor(Math.random() * available.length);
+        const chosen = available.splice(randIdx, 1)[0];
+        selectedTickets.add(chosen);
+      }
+
+      renderGrid();
+      showToast(`${toPick} ${toPick === 1 ? 'cota livre adicionada' : 'cotas livres adicionadas'} à sua seleção!`, 'success');
+    }
+
+    // Filtros da grade
+    function setGridFilter(filter) {
+      currentGridFilter = filter;
+      const styles = {
+        all: ['bg-slate-900 text-white shadow-xs', 'bg-slate-100 text-slate-700 hover:bg-slate-200'],
+        free: ['bg-emerald-600 text-white shadow-xs', 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'],
+        reserved: ['bg-amber-500 text-white shadow-xs', 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'],
+        sold: ['bg-slate-700 text-white shadow-xs', 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200']
+      };
+
+      ['all', 'free', 'reserved', 'sold'].forEach(key => {
+        const btn = document.getElementById(`filter-btn-${key}`);
+        const isActive = key === filter;
+        btn.className = `px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${isActive ? styles[key][0] : styles[key][1]}`;
+      });
+
+      renderGrid();
+    }
+
+    // Busca rápida por número
+    function handleGridSearch(val) {
+      const cleaned = val.replace(/\D/g, '');
+      const input = document.getElementById('grid-search-input');
+      input.value = cleaned;
+      currentSearchQuery = cleaned;
+
+      const clearBtn = document.getElementById('btn-clear-search');
+      if (cleaned.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      renderGrid();
+    }
+
+    function clearGridSearch() {
+      currentSearchQuery = '';
+      document.getElementById('grid-search-input').value = '';
+      document.getElementById('btn-clear-search').classList.add('hidden');
+      renderGrid();
+    }
+
+    function resetFiltersAndSearch() {
+      clearGridSearch();
+      setGridFilter('all');
+    }
+
+    // =====================================================================
+    // CONTROLE DE MODAIS
+    // =====================================================================
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Abre modal de Checkout
+    function openCheckoutModal() {
+      if (selectedTickets.size === 0) return;
+
+      // Reseta para etapa 1 (formulário)
+      document.getElementById('checkout-step-form').classList.remove('hidden');
+      document.getElementById('checkout-step-success').classList.add('hidden');
+      document.getElementById('checkout-error').classList.add('hidden');
+
+      const sorted = Array.from(selectedTickets).sort();
+      const total = sorted.length * TICKET_PRICE;
+
+      document.getElementById('checkout-qty').textContent = sorted.length;
+      document.getElementById('checkout-total').textContent = formatBRL(total);
+
+      const listContainer = document.getElementById('checkout-numbers-list');
+      listContainer.innerHTML = sorted
+        .map(n => `<span class="px-2 py-0.5 rounded-lg bg-emerald-700 text-white text-xs font-bold">${n}</span>`)
+        .join('');
+
+      openModal('modal-checkout');
+    }
+
+    // Submete reserva do comprador
+    function submitReservation(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('buyer-name');
+      const phoneInput = document.getElementById('buyer-whatsapp');
+      const errorEl = document.getElementById('checkout-error');
+
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const digitsPhone = phone.replace(/\D/g, '');
+
+      if (name.length < 3) {
+        errorEl.textContent = 'Por favor, informe seu nome completo.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      if (digitsPhone.length < 10) {
+        errorEl.textContent = 'Por favor, informe um número de WhatsApp válido com DDD.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      // Verifica se algum número selecionado foi ocupado enquanto o modal estava aberto
+      const sorted = Array.from(selectedTickets).sort();
+      const unavailable = sorted.filter(n => Boolean(ticketsData[n]));
+      if (unavailable.length > 0) {
+        errorEl.textContent = `Os números ${unavailable.join(', ')} já foram reservados. Feche e escolha outros números.`;
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      const orderId = 'ORD-' + Date.now().toString().slice(-6);
+
+      sorted.forEach(numStr => {
+        ticketsData[numStr] = {
+          status: 'reserved',
+          name,
+          phone,
+          orderId,
+          createdAt: dateStr
+        };
+      });
+
+      saveTicketsToStorage();
+
+      // Prepara tela de sucesso dentro do modal
+      const total = sorted.length * TICKET_PRICE;
+      document.getElementById('success-buyer-name').textContent = name;
+      document.getElementById('success-total-price').textContent = formatBRL(total);
+      document.getElementById('success-numbers-badges').innerHTML = sorted
+        .map(n => `<span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold">${n}</span>`)
+        .join('');
+
+      // Monta link direto do WhatsApp com resumo
+      const cleanAdminWa = (appConfig.whatsapp || '5534999999999').replace(/\D/g, '');
+      const waText = encodeURIComponent(
+        `Olá! Acabei de reservar cotas na *Rifa Samsung Galaxy S26 Ultra 512GB*:\n\n` +
+        `• *Nome:* ${name}\n` +
+        `• *Números:* ${sorted.join(', ')}\n` +
+        `• *Qtd:* ${sorted.length} cota(s)\n` +
+        `• *Valor Total:* ${formatBRL(total)}\n\n` +
+        `Segue abaixo o comprovante do Pix!`
+      );
+      document.getElementById('success-whatsapp-btn').href = `https://wa.me/${cleanAdminWa}?text=${waText}`;
+
+      // Limpa seleção e re-renderiza grade imediatamente
+      selectedTickets.clear();
+      renderGrid();
+
+      document.getElementById('checkout-step-form').classList.add('hidden');
+      document.getElementById('checkout-step-success').classList.remove('hidden');
+      showToast('Reserva concluída! Envie o comprovante via WhatsApp.', 'success');
+    }
+
+    // Abre modal de detalhes de número ocupado (Reservado ou Vendido)
+    function openTicketInfoModal(numStr) {
+      const info = ticketsData[numStr];
+      if (!info) return;
+
+      const isSold = info.status === 'sold';
+      document.getElementById('info-ticket-badge').textContent = numStr;
+
+      const statusLabel = document.getElementById('info-ticket-status-label');
+      statusLabel.textContent = isSold ? 'Vendido - Pagamento Confirmado' : 'Reservado - Aguardando Pix';
+      statusLabel.className = `text-xs font-semibold ${isSold ? 'text-slate-600' : 'text-amber-700'}`;
+
+      if (!isAdminLogged) {
+        // Modo Visitante Comum
+        document.getElementById('ticket-info-public').classList.remove('hidden');
+        document.getElementById('ticket-info-admin').classList.add('hidden');
+
+        document.getElementById('public-buyer-name').textContent = maskBuyerName(info.name);
+        document.getElementById('public-date').textContent = info.createdAt || '—';
+
+        const pill = document.getElementById('public-status-pill');
+        if (isSold) {
+          pill.textContent = 'Vendido (Pago)';
+          pill.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700';
+        } else {
+          pill.textContent = 'Reservado (Aguardando Pix)';
+          pill.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300';
+        }
+      } else {
+        // Modo Administrador Logado
+        document.getElementById('ticket-info-public').classList.add('hidden');
+        document.getElementById('ticket-info-admin').classList.remove('hidden');
+
+        document.getElementById('admin-modal-name').textContent = info.name;
+        document.getElementById('admin-modal-phone').textContent = info.phone;
+        document.getElementById('admin-modal-date').textContent = info.createdAt || '—';
+
+        const cleanBuyerWa = '55' + info.phone.replace(/\D/g, '');
+        const msg = encodeURIComponent(`Olá ${info.name}, tudo bem? Sobre sua reserva na Rifa do Samsung Galaxy S26 Ultra (cota ${numStr})...`);
+        document.getElementById('admin-modal-wa-link').href = `https://wa.me/${cleanBuyerWa}?text=${msg}`;
+
+        // Lista todas as cotas do mesmo pedido/comprador
+        const siblingNumbers = Object.keys(ticketsData)
+          .filter(k => ticketsData[k].orderId === info.orderId)
+          .sort();
+
+        document.getElementById('admin-modal-order-count').textContent = siblingNumbers.length;
+        document.getElementById('admin-modal-order-tickets').innerHTML = siblingNumbers
+          .map(n => {
+            const st = ticketsData[n].status;
+            const cls = st === 'sold'
+              ? 'bg-slate-700 text-slate-200'
+              : 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
+            return `<span class="px-2 py-0.5 rounded text-xs font-bold ${cls}">${n}</span>`;
+          })
+          .join('');
+
+        // Configura botões de ação administrativa
+        const btnConfirmSingle = document.getElementById('btn-admin-confirm-single');
+        const btnConfirmAll = document.getElementById('btn-admin-confirm-all');
+        const btnReleaseSingle = document.getElementById('btn-admin-release-single');
+
+        if (isSold) {
+          btnConfirmSingle.classList.add('hidden');
+        } else {
+          btnConfirmSingle.classList.remove('hidden');
+          btnConfirmSingle.onclick = () => {
+            confirmTicketPayment([numStr]);
+            closeModal('modal-ticket-info');
+          };
+        }
+
+        const pendingInOrder = siblingNumbers.filter(n => ticketsData[n].status === 'reserved');
+        if (pendingInOrder.length > 1) {
+          btnConfirmAll.classList.remove('hidden');
+          btnConfirmAll.textContent = `✓✓ Confirmar Todas as ${pendingInOrder.length} Cotas Pendentes deste Pedido`;
+          btnConfirmAll.onclick = () => {
+            confirmTicketPayment(pendingInOrder);
+            closeModal('modal-ticket-info');
+          };
+        } else {
+          btnConfirmAll.classList.add('hidden');
+        }
+
+        btnReleaseSingle.onclick = () => {
+          releaseTickets([numStr]);
+          closeModal('modal-ticket-info');
+        };
+      }
+
+      openModal('modal-ticket-info');
+    }
+
+    // =====================================================================
+    // ÁREA ADMINISTRATIVA (LOGIN VISUAL + GESTÃO COMPLETA)
+    // =====================================================================
+    function handleAdminAuthClick() {
+      if (isAdminLogged) {
+        // Logout
+        isAdminLogged = false;
+        sessionStorage.removeItem(STORAGE_KEY_ADMIN_SESSION);
+        updateAdminUIState();
+        renderGrid();
+        showToast('Você saiu do modo administrativo.', 'warning');
+      } else {
+        document.getElementById('admin-password-input').value = '';
+        document.getElementById('admin-login-error').classList.add('hidden');
+        openModal('modal-admin-login');
+        setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
+      }
+    }
+
+    function submitAdminLogin(e) {
+      e.preventDefault();
+      const pwd = document.getElementById('admin-password-input').value;
+      const errEl = document.getElementById('admin-login-error');
+
+      if (pwd === ADMIN_PASSWORD) {
+        isAdminLogged = true;
+        sessionStorage.setItem(STORAGE_KEY_ADMIN_SESSION, 'true');
+        closeModal('modal-admin-login');
+        updateAdminUIState();
+        document.getElementById('admin-panel-section').classList.remove('hidden');
+        renderGrid();
+        showToast('Acesso administrativo liberado!', 'success');
+      } else {
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function updateAdminUIState() {
+      const badge = document.getElementById('admin-active-badge');
+      const panelBtn = document.getElementById('btn-open-admin-panel');
+      const authText = document.getElementById('text-admin-auth');
+      const panelSection = document.getElementById('admin-panel-section');
+
+      if (isAdminLogged) {
+        badge.classList.remove('hidden');
+        badge.classList.add('inline-flex');
+        panelBtn.classList.remove('hidden');
+        panelBtn.classList.add('inline-flex');
+        authText.textContent = 'Sair do Admin';
+      } else {
+        badge.classList.add('hidden');
+        badge.classList.remove('inline-flex');
+        panelBtn.classList.add('hidden');
+        panelBtn.classList.remove('inline-flex');
+        authText.textContent = 'Admin';
+        panelSection.classList.add('hidden');
+      }
+    }
+
+    function toggleAdminDrawer() {
+      const panel = document.getElementById('admin-panel-section');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        renderGrid();
+      }
+    }
+
+    // Confirma pagamento de uma lista de números (Reservado -> Vendido)
+    function confirmTicketPayment(numbersArray) {
+      numbersArray.forEach(numStr => {
+        if (ticketsData[numStr]) {
+          ticketsData[numStr].status = 'sold';
+        }
+      });
+      saveTicketsToStorage();
+      renderGrid();
+      showToast(`${numbersArray.length} ${numbersArray.length === 1 ? 'cota confirmada' : 'cotas confirmadas'} como Vendido!`, 'success');
+    }
+
+    // Libera números de volta para Livre
+    function releaseTickets(numbersArray) {
+      numbersArray.forEach(numStr => {
+        delete ticketsData[numStr];
+      });
+      saveTicketsToStorage();
+      renderGrid();
+      showToast(`${numbersArray.length} ${numbersArray.length === 1 ? 'número liberado' : 'números liberados'} de volta para Livre.`, 'warning');
+    }
+
+    // Salva configuração do WhatsApp
+    function saveWhatsappConfig() {
+      const input = document.getElementById('admin-whatsapp-input');
+      const digits = input.value.replace(/\D/g, '');
+      if (digits.length < 10) {
+        showToast('Informe um número válido com DDI e DDD (ex: 5534999999999).', 'error');
+        return;
+      }
+      appConfig.whatsapp = digits;
+      saveConfigToStorage();
+      updateGlobalWhatsappLinks();
+      showToast('Número de WhatsApp atualizado com sucesso!', 'success');
+    }
+
+    // Restaura dados iniciais de demonstração
+    function resetDemoData() {
+      ticketsData = seedInitialDemoData();
+      selectedTickets.clear();
+      saveTicketsToStorage();
+      renderGrid();
+      showToast('Dados de demonstração restaurados!', 'success');
+    }
+
+    // Filtro da tabela administrativa
+    function setAdminOrderFilter(filter) {
+      adminOrderFilter = filter;
+      ['all', 'reserved', 'sold'].forEach(key => {
+        const btn = document.getElementById(`admin-filter-${key}`);
+        if (key === filter) {
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white transition cursor-pointer';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-700 text-slate-200 hover:bg-slate-600 transition cursor-pointer';
+        }
+      });
+      renderAdminOrdersTable();
+    }
+
+    // Atualiza estatísticas financeiras e tabela de pedidos no painel admin
+    function updateAdminStatsAndTable(freeCount, reservedCount, soldCount) {
+      document.getElementById('admin-stat-confirmed').textContent = formatBRL(soldCount * TICKET_PRICE);
+      document.getElementById('admin-stat-confirmed-count').textContent = `${soldCount} cotas vendidas`;
+
+      document.getElementById('admin-stat-pending').textContent = formatBRL(reservedCount * TICKET_PRICE);
+      document.getElementById('admin-stat-pending-count').textContent = `${reservedCount} cotas pendentes`;
+
+      document.getElementById('admin-stat-free-count').textContent = `${freeCount} cotas livres`;
+
+      renderAdminOrdersTable();
+    }
+
+    function renderAdminOrdersTable() {
+      const tbody = document.getElementById('admin-orders-tbody');
+      const searchVal = (document.getElementById('admin-search-input')?.value || '').toLowerCase().trim();
+
+      // Agrupa cotas por orderId
+      const ordersMap = {};
+      Object.keys(ticketsData).sort().forEach(numStr => {
+        const item = ticketsData[numStr];
+        const oid = item.orderId || `${item.name}-${item.phone}`;
+        if (!ordersMap[oid]) {
+          ordersMap[oid] = {
+            orderId: oid,
+            name: item.name,
+            phone: item.phone,
+            createdAt: item.createdAt || '',
+            numbers: [],
+            reservedNumbers: [],
+            soldNumbers: []
+          };
+        }
+        ordersMap[oid].numbers.push(numStr);
+        if (item.status === 'reserved') ordersMap[oid].reservedNumbers.push(numStr);
+        else ordersMap[oid].soldNumbers.push(numStr);
+      });
+
+      const orders = Object.values(ordersMap).filter(order => {
+        const hasReserved = order.reservedNumbers.length > 0;
+        const hasSold = order.soldNumbers.length > 0;
+
+        if (adminOrderFilter === 'reserved' && !hasReserved) return false;
+        if (adminOrderFilter === 'sold' && !hasSold) return false;
+
+        if (searchVal) {
+          const matchName = order.name.toLowerCase().includes(searchVal);
+          const matchPhone = order.phone.toLowerCase().includes(searchVal);
+          const matchNum = order.numbers.some(n => n.includes(searchVal));
+          return matchName || matchPhone || matchNum;
+        }
+        return true;
+      });
+
+      if (orders.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 text-center text-slate-400 text-xs sm:text-sm">
+              Nenhum registro encontrado para este filtro.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = orders.map(order => {
+        const totalOrderValue = order.numbers.length * TICKET_PRICE;
+        const isFullyPaid = order.reservedNumbers.length === 0;
+        const badgesHTML = order.numbers.map(n => {
+          const isNumSold = order.soldNumbers.includes(n);
+          const cls = isNumSold
+            ? 'bg-slate-700 text-slate-200 border-slate-600'
+            : 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+          return `<span class="px-1.5 py-0.5 rounded border text-[11px] font-bold ${cls}">${n}</span>`;
+        }).join(' ');
+
+        const statusBadge = isFullyPaid
+          ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Pago (${order.soldNumbers.length})</span>`
+          : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">Pendente Pix (${order.reservedNumbers.length})</span>`;
+
+        const numsJson = JSON.stringify(order.numbers).replace(/"/g, '&quot;');
+        const pendingJson = JSON.stringify(order.reservedNumbers).replace(/"/g, '&quot;');
+
+        return `
+          <tr class="hover:bg-slate-800/70 transition">
+            <td class="py-3 px-4">
+              <div class="font-bold text-white">${order.name}</div>
+              <div class="text-[11px] text-slate-400">${order.createdAt}</div>
+            </td>
+            <td class="py-3 px-4 text-slate-300 whitespace-nowrap">${order.phone}</td>
+            <td class="py-3 px-4">
+              <div class="flex flex-wrap gap-1 max-w-xs">${badgesHTML}</div>
+            </td>
+            <td class="py-3 px-4 font-bold text-emerald-400 whitespace-nowrap">${formatBRL(totalOrderValue)}</td>
+            <td class="py-3 px-4 whitespace-nowrap">${statusBadge}</td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                ${!isFullyPaid ? `
+                  <button
+                    type="button"
+                    onclick="confirmTicketPayment(${pendingJson})"
+                    class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition cursor-pointer"
+                    title="Confirmar pagamento Pix"
+                  >
+                    Confirmar Pix
+                  </button>
+                ` : ''}
+                <button
+                  type="button"
+                  onclick="releaseTickets(${numsJson})"
+                  class="px-2.5 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/30 text-xs font-semibold transition cursor-pointer"
+                  title="Liberar cotas deste pedido para Livre"
+                >
+                  Liberar
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Inicialização ao carregar a página
+    window.addEventListener('DOMContentLoaded', () => {
+      loadStateFromStorage();
+      updateGlobalWhatsappLinks();
+      updateAdminUIState();
+      buildInitialGridDOM();
+      renderGrid();
+    });
+  </script>
+</body>
+</html>
